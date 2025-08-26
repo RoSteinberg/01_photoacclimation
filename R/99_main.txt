@@ -1,0 +1,26 @@
+# --- Load libraries -----------------------------------
+library(tidyverse)
+library(broom)
+library(minpack.lm)
+library(ggplot2)
+library(ggrepel)
+library(ggfortify)
+library(FactoMineR)
+library(factoextra)
+library(vegan)
+library(emmeans)
+library(flextable)
+library(officer)
+
+# --- Create output folders ----------------------------
+dir.create("data", showWarnings = FALSE)
+dir.create("output/plots", recursive = TRUE, showWarnings = FALSE)
+dir.create("output/reports", recursive = TRUE, showWarnings = FALSE)
+dir.create("R", showWarnings = FALSE)
+
+# --- Source scripts ------------------------------------
+source("R/01_load_data.R")
+source("R/02_model_fit.R")
+source("R/03_plotting.R")
+source("R/04_pca_permanova.R")
+source("R/05_statistics.R")

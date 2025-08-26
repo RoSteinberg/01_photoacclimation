@@ -1,0 +1,32 @@
+pigment <- pigment %>%
+  filter(month %in% c("July", "September"),
+         pigment %in% c("1 Chlorophyll a", "4 Diadinoxanthin", "5 Diatoxanthin")) %>%
+  mutate(
+    pigment = recode(pigment,
+                     "1 Chlorophyll a" = "Chlorophyll a",
+                     "4 Diadinoxanthin" = "Diadinoxanthin",
+                     "5 Diatoxanthin" = "Diatoxanthin"),
+    site = as.factor(site),
+    pigment = as.factor(pigment),
+    month = as.factor(month)
+  ) %>%
+  group_by(site, pigment, month)
+
+# Summarise
+summary_data <- pigment %>%
+  summarise(
+    mean_conc = mean(Conc, na.rm = TRUE),
+    sd_conc = sd(Conc, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+# Reshape to wide format for ratio computation
+pigment_wide <- summary_data %>%
+  select(-sd_conc) |>
+  pivot_wider(names_from = pigment, values_from = mean_conc) %>%
+  mutate(
+    ratio_chl_ddx = Diadinoxanthin / `Chlorophyll a`,
+    ratio_chl_dtx = Diatoxanthin / `Chlorophyll a`,
+    ratio_chl_sum = (Diadinoxanthin + Diatoxanthin) / `Chlorophyll a`
+  )
+
